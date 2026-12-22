@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SELVEDGE: a demo for the 128K ZX Spectrum, and how it's done</title>
+<meta name="description" content="SELVEDGE, a demo for the 128K ZX Spectrum: a tape that weaves its own title while it loads, letters that cross the border, a plasma with samples on every scan line, and one picture torn open on another. With how it's done, the code, and routines to use in your own.">
+<meta property="og:title" content="SELVEDGE: a demo for the 128K ZX Spectrum, and how it's done">
+<meta property="og:description" content="SELVEDGE, a demo for the 128K ZX Spectrum: a tape that weaves its own title while it loads, letters that cross the border, a plasma with samples on every scan line, and one picture torn open on another. With how it's done, the code, and routines to use in your own.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mikeynma.github.io/selvedge/">
+<meta property="og:image" content="https://mikeynma.github.io/selvedge/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SELVEDGE woven in rainbow letters on blue cloth, beside a sunlit lighthouse torn open on the same place in a storm">
+<link rel="canonical" href="https://mikeynma.github.io/selvedge/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/selvedge/share.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<div class="tape" aria-hidden="true"></div>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/spectrum/">&larr; All classic Spectrum games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="SELVEDGE, the front page"><img src="icon.png" width="32" height="32" alt=""><span>SELVEDGE</span></a>
+    <nav aria-label="Sections"><a href="#demos">The demo</a><a href="demos/how/">How it's done</a><a href="demos/how/#kit">The codekit</a><a href="#loading">Loading it</a><a href="#news">What's new</a><a href="#about">About</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <div class="hero-text">
+    <h1><img class="logo" src="logo.png" width="512" height="384" alt="SELVEDGE"></h1>
+    <p class="lead">A demo for the 128K ZX Spectrum about edges, and going over them.</p>
+    <p>The tape weaves its own title while you wait. Giant letters walk off the screen into the border and back. A plasma moves while the sound chip plays samples on every line of the picture. Then a sunny day tears open on a storm. Two minutes, made for one plain 128K.</p>
+    <div class="actions">
+      <a class="btn" href="#demos">Look round</a>
+      <a class="btn btn-ghost" href="demos/demo/">Watch and load it</a>
+    </div>
+  </div>
+  <figure class="hero-shot">
+    <video src="videos/demo.mp4" poster="shots/demo/tear.png" width="704" height="576" muted loop playsinline controls preload="metadata" aria-label="SELVEDGE, the demo: The whole demo, just under two minutes, filmed in our own emulator. Press the speaker for the sound"></video>
+    <figcaption>The whole demo, just under two minutes, filmed in our own emulator. Press the speaker for the sound.</figcaption>
+  </figure>
+</section>
+
+<section id="demos" class="wrap">
+  <p class="eyebrow">The demo</p>
+  <h2>Watch it, then take it apart</h2>
+  <p class="sub">A page on the demo, and one on how it's done, with the code and a kit of routines to use in your own programs.</p>
+  <div class="demos">
+    <article class="demo card">
+      <div class="demo-media"><a class="shot" href="shots/demo/tear.png" data-caption="The day tears open, and behind it is the same place in a storm. Two whole screens, swapped twice on every line."><img src="shots/demo/tear.png" width="704" height="576" loading="lazy" alt="A lighthouse on a cliff with a breaking wave: the left of the picture and its right edge are in bright sun, and the middle, with ragged edges, is the same scene at night with lightning"></a></div>
+      <div class="demo-text">
+        <p class="badges"><span class="badge m128K">128K</span><span class="date">22 December 2026</span></p>
+        <h3><a href="demos/demo/">SELVEDGE, the demo</a></h3>
+        <p>Two minutes on a 128K Spectrum: letters that walk across the border, a plasma with something new on every scan line, a day torn open on a storm, and a tape that's worth watching while it loads.</p>
+        <p class="links"><a class="btn btn-small" href="demos/demo/">Watch and load it</a><a class="btn btn-small btn-ghost" href="files/selvedge.tzx" download>.tzx, with the loom</a><a class="btn btn-small btn-ghost" href="files/selvedge.tap" download>.tap, plain</a></p>
+      </div>
+    </article>
+    <article class="demo card">
+      <div class="demo-media"><a class="shot" href="shots/how/loom-middle.png" data-caption="The loom, a few rows in. The row being woven is white until its last thread."><img src="shots/how/loom-middle.png" width="640" height="512" loading="lazy" alt="The tops of the letters SELV woven in red and yellow, a white row below them, and a shuttle on bare white threads, in a border of green and black stripes"></a></div>
+      <div class="demo-text">
+        <p class="badges"><span class="badge m128K">128K</span><span class="date">22 December 2026</span></p>
+        <h3><a href="demos/how/">How it's done, with the code</a></h3>
+        <p>Each part of SELVEDGE: what we wanted, why the obvious way fails, what we did, and the demo's own code. And a codekit: routines to use in your own programs, free, with small ones that show them working.</p>
+        <p class="links"><a class="btn btn-small" href="demos/how/">The tricks and the codekit</a><a class="btn btn-small btn-ghost" href="files/selvedge-codekit.zip" download>codekit .zip</a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="loading" class="wrap">
+  <div class="card download">
+    <div>
+      <p class="eyebrow">Loading it</p>
+      <h2>Play the tape</h2>
+      <p>Two tapes with the same demo on them. The <code>.tzx</code> takes 2 minutes 15 seconds and has the loom; the plain <code>.tap</code> takes nearly six minutes at normal speed.</p>
+      <p class="meta">Tapes last built: 22 December 2026.</p>
+    </div>
+    <ol class="steps">
+      <li><b>In an emulator:</b> choose a 128K or +2, not a +2A or +3. Open <code>selvedge.tzx</code>, pick <b>Tape Loader</b>, and turn off instant or flash loading: this tape has to be played.</li>
+      <li><b>Wait 16 seconds</b> in the dark. Then the loom starts. Keys <b>1</b> to <b>7</b> change its thread, and <b>0</b> brings the rainbow back.</li>
+      <li><b>If it won't take a <code>.tzx</code>,</b> or you'd rather load in an instant, use <code>selvedge.tap</code>. It's the same demo without the loom.</li>
+      <li><b>Show the border,</b> as much of it as your emulator can. A good half of the demo is there. When it's over, the Spectrum resets.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="news" class="wrap">
+  <p class="eyebrow">Changelog</p>
+  <h2>What's new</h2>
+  <div class="log card">
+    <ul>
+      <li><time datetime="2026-12-22">22 December 2026</time> <b>SELVEDGE</b>, <a href="demos/demo/">a demo for the 128K Spectrum</a>, with <a href="demos/how/">how each part is done</a>, a codekit of routines to use in your own, and a tape that weaves while it loads.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <p class="eyebrow">About</p>
+  <h2>How it's made</h2>
+  <div class="grid cards">
+    <article class="card"><h3>The name</h3><p>A selvedge is the edge of a cloth, woven so that it can't come undone. On a Spectrum the edge is where the picture stops and the border begins, and it's the one thing the machine won't let you draw across.</p></article>
+    <article class="card"><h3>Counted, not guessed</h3><p>Most of it runs with the interrupts off, in loops exactly 70,908 T-states long: one TV frame, to the tick. A program weaves the code so that every write lands when the beam is somewhere else.</p></article>
+    <article class="card"><h3>Checked, frame by frame</h3><p>Every frame of the demo is compared with a model worked out separately, from <code>LOAD ""</code> to the reset: the picture, the border and each write to the sound chip.</p></article>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <img src="icon.png" width="24" height="24" alt="">
+  <div>
+    <p>SELVEDGE is a demo by Lawsyal for the 128K ZX Spectrum, written in Z80 assembly with our own assembler and emulator. From the maker of <a href="https://mikeynma.github.io/prism/">PRISM</a>, <a href="https://mikeynma.github.io/mirage/">MIRAGE</a>, <a href="https://mikeynma.github.io/next/">games for the ZX Spectrum Next</a> and <a href="https://mikeynma.github.io/borders-and-loaders/">Borders &amp; Loaders</a>.</p>
+    <p class="small">The demo and its music are original. Its two pictures were painted by an AI, Google's Nano Banana, to our brief, and fitted to the Spectrum by our own program. The codekit's routines are under the MIT licence. Text in Geist, under the SIL Open Font License.</p>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Screenshot">
+  <figure><div class="lb-view"><img alt=""></div><figcaption></figcaption></figure>
+  <div class="lb-zoom" role="group" aria-label="Zoom">
+    <button type="button" class="lb-out" aria-label="Zoom out">&minus;</button>
+    <button type="button" class="lb-fit" aria-label="Fit it to the screen">Fit</button>
+    <button type="button" class="lb-in" aria-label="Zoom in">+</button>
+  </div>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-btn lb-close" type="button" autofocus aria-label="Close">&times;</button>
+</dialog>
+<script src="site.js"></script>
+</body>
+</html>
