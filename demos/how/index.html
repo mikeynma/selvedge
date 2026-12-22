@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it's done, with the code - SELVEDGE</title>
+<meta name="description" content="Each part of SELVEDGE: what we wanted, why the obvious way fails, what we did, and the demo's own code. And a codekit: routines to use in your own programs, free, with small ones that show them working.">
+<meta property="og:title" content="How it's done, with the code - SELVEDGE">
+<meta property="og:description" content="Each part of SELVEDGE: what we wanted, why the obvious way fails, what we did, and the demo's own code. And a codekit: routines to use in your own programs, free, with small ones that show them working.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mikeynma.github.io/selvedge/demos/how/">
+<meta property="og:image" content="https://mikeynma.github.io/selvedge/shots/how/kit-tear.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="704">
+<meta property="og:image:height" content="576">
+<meta property="og:image:alt" content="SELV over EDGE woven on blue cloth, with a wide ragged rip down the middle and bright diagonal stripes behind it">
+<link rel="canonical" href="https://mikeynma.github.io/selvedge/demos/how/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikeynma.github.io/selvedge/shots/how/kit-tear.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../../favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css">
+<script src="/count.js" defer></script>
+</head>
+<body>
+<div class="tape" aria-hidden="true"></div>
+<div class="hubbar"><div class="wrap"><a href="https://mikeynma.github.io/spectrum/">&larr; All classic Spectrum games and demos</a></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="SELVEDGE, the front page"><img src="../../icon.png" width="32" height="32" alt=""><span>SELVEDGE</span></a>
+    <nav aria-label="Sections"><a href="#how">How it works</a><a href="#screens">Screens</a><a href="#download">Download</a><a href="../../#demos">SELVEDGE</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="badges"><span class="badge m128K">128K</span><span class="date">22 December 2026</span></p>
+    <h1 class="title">How it's done, with the code</h1>
+    <p class="lead">Each part of SELVEDGE: what we wanted, why the obvious way fails, what we did, and the demo's own code. And a codekit: routines to use in your own programs, free, with small ones that show them working.</p>
+    <p>The code here is cut from the demo's source each time this page is made, so it's the code that runs. The times are measured in our emulator, in T-states: 3.5469 million a second, 70,908 a frame, 228 a line. In one T-state the beam draws two pixels.</p>
+<nav class="toc" aria-label="The parts"><ol><li><a href="#loom">A tape that weaves</a></li><li><a href="#letters">Letters that ignore the edge</a></li><li><a href="#line">Something on every line</a></li><li><a href="#hey">The shout</a></li><li><a href="#tear">One picture torn open on another</a></li><li><a href="#pictures">Two paintings on one grid</a></li><li><a href="#join">One load, no waiting</a></li><li><a href="#end">Over the edge</a></li><li><a href="#traps">The traps</a></li><li><a href="#kit">The codekit</a></li></ol></nav>
+    <div class="actions"><a class="btn" href="../../files/selvedge-codekit.zip" download>Download the codekit .zip <small>27 KB</small></a></div>
+  </div>
+  <figure class="hero-shot">
+    <a class="shot" href="../../shots/how/kit-tear.png" data-caption="tear_test: a rip in a cloth. It writhes, opens and closes."><img src="../../shots/how/kit-tear.png" width="704" height="576" alt="SELV over EDGE woven on blue cloth, with a wide ragged rip down the middle and bright diagonal stripes behind it"></a>
+    <figcaption>tear_test: a rip in a cloth. It writhes, opens and closes.</figcaption>
+  </figure>
+</section>
+
+<section id="how" class="wrap">
+  <p class="eyebrow">For coders</p>
+  <div class="tech">
+    <div class="tech-text">
+      <h2 id="loom">A tape that weaves</h2>
+      <figure class="film"><video src="../../videos/part-loom.mp4" poster="../../shots/how/part-loom.png" width="704" height="576" muted loop playsinline controls preload="none" aria-label="The loom: its start, its middle and its end, with some keys pressed. Press the speaker for its rhythm"></video><figcaption>The loom: its start, its middle and its end, with some keys pressed. Press the speaker for its rhythm.</figcaption></figure>
+<p class="step"><span>Wanted</span> The demo is 58K. At the ROM's speed that's six minutes of looking at nothing. We wanted it in two or so, with something to look at.</p>
+<p class="step"><span>The obvious way</span> Load a picture first and leave it there. But that's a longer tape, and still nothing happens.</p>
+<p class="step"><span>What we did</span> Wrote our own loader. Its bits are 2.67 times shorter than the ROM's, and between them there's a little time. A bit on tape is two pulses, long for a 1 and short for a 0, and the loader times the pair. It has only to be back in time for the <b>second</b> edge.</p>
+<figure class="diagram"><svg viewBox="0 0 700 148" role="img" aria-label="A byte on the tape, as eight bits. A bit that is 1 lasts twice as long as a bit that is 0. After each of the first seven there is a short slice of time in which the loom does something.">
+<text x="47.5" y="30" text-anchor="middle">0</text><rect x="77.0" y="92" width="19.8" height="20" class="d-on"/><text x="130.0" y="30" text-anchor="middle">1</text><rect x="187.0" y="92" width="19.8" height="20" class="d-on"/><text x="240.0" y="30" text-anchor="middle">1</text><rect x="297.0" y="92" width="19.8" height="20" class="d-on"/><text x="322.5" y="30" text-anchor="middle">0</text><rect x="352.0" y="92" width="19.8" height="20" class="d-on"/><text x="405.0" y="30" text-anchor="middle">1</text><rect x="462.0" y="92" width="19.8" height="20" class="d-on"/><text x="487.5" y="30" text-anchor="middle">0</text><rect x="517.0" y="92" width="19.8" height="20" class="d-on"/><text x="542.5" y="30" text-anchor="middle">0</text><rect x="572.0" y="92" width="19.8" height="20" class="d-on"/><text x="625.0" y="30" text-anchor="middle">1</text><path d="M20 74V42H47.5V74H75.0V42H130.0V74H185.0V42H240.0V74H295.0V42H322.5V74H350.0V42H405.0V74H460.0V42H487.5V74H515.0V42H542.5V74H570.0V42H625.0V74H680.0" fill="none" stroke="#ffff00" stroke-width="2.5"/>
+<rect x="20" y="126" width="14" height="14" class="d-on"/><text x="42" y="138">the loom's turn: 252 T at most, the loader's own work counted in</text></svg><figcaption>One byte going by. A 1 takes twice as long as a 0. The loader has only to notice the end of each bit in time, so after seven of the eight it lets the loom do one small thing.</figcaption></figure>
+<p>So the loom is cut up into slices of a few instructions: move the shuttle on, draw one line of it, lay eight pixels of thread, read half the number keys, send a volume to the sound chip. Each slice says which comes next. It takes about 17 for the shuttle to move two pixels, and it does that 23,552 times.</p>
+<p class="step"><span>The catch</span> The loader measures time by counting, so it must know exactly how long it was away. <b>Every slice has to take the same time whatever it does.</b> There are no shortcuts: what mustn't happen is done anyway, somewhere it does no harm. Here's the slice that dyes the cloth. A row takes its colour only with its last thread, and until then this writes to memory that nobody looks at:</p>
+<figure class="code"><figcaption><code>loom.asm</code> <span>one slice: colour a cell, or pretend to</span> <small>18 lines</small></figcaption><pre tabindex="0"><code><span class="l">c_dye:</span>      push hl
+            ld a,(v_cell)
+            ld e,a
+            sub 1
+            sbc a,a                 <span class="c">; $FF for a letter's cell, which is 0</span>
+            ld hl,v_ink
+            and (hl)
+            or e
+            ld e,a
+<span class="l">o_dye:</span>      ld hl,$5B00             <span class="c">; the row of attributes, or nowhere until its last pick</span>
+            ld a,(v_col)
+            add a,l
+            ld l,a
+            ld (hl),e
+            pop hl
+            ld ix,c_settle_4
+            ld b,P_DYE
+            ret</code></pre></figure>
+<p>It also picks between the cloth's own colour and the one you've chosen without a jump: <code>sub 1 / sbc a,a</code> turns 0 into 255 and anything else into 0, which is a mask.</p>
+<p class="step"><span>Keeping time</span> A 1 takes twice as long as a 0, so a loom that counted bytes would hurry and dawdle with the data: a crossing took anything from 0.52 to 0.84 seconds, and it was meant to be a beat. But we know what's on the tape. The build adds up how long every byte takes, and gives each of the 184 crossings its own number of slices. Now they take 0.64 seconds, give or take 0.05, and the last thread goes in 37 thousandths of a second before the last bit.</p>
+<p class="kit"><span>In the codekit</span> <a href="../../files/kit/turbo.asm" download><code>turbo.asm</code></a>, <a href="../../files/kit/tools/mktape.py" download><code>tools/mktape.py</code></a>: the loader without the loom. You write the slice, and say how long it takes; the script makes the tape.</p>
+      <h2 id="letters">Letters that ignore the edge</h2>
+      <figure class="film"><video src="../../videos/part-opening.mp4" poster="../../shots/how/part-opening.png" width="704" height="576" muted loop playsinline controls preload="none" aria-label="The opening"></video><figcaption>The opening.</figcaption></figure>
+<p class="step"><span>Wanted</span> The name in giant letters, moving, over the paper and the border as if there were no difference.</p>
+<p class="step"><span>In the border</span> You can only send a colour to a port, and it stays until you send another. <code>OUT (C),r</code> does it in 12 T, and in 12 T the beam draws 24 pixels. So the letters are made of blocks 24 pixels wide, and a line of a letter is a run of <code>OUT</code>s, one after another, with a colour waiting in each register.</p>
+<p class="step"><span>Moving it</span> The whole name is one long run, with blanks at both ends. <b>Where we jump into it is where the text stands</b>, and a <code>RET</code> planted further along is where it stops. That moves it 24 pixels at a time. The 8-pixel steps between are made of time: start 4 or 8 T later, and everything is that much further right.</p>
+<p class="step"><span>In the paper</span> The screen has to match. Every cell has ink in its top half and paper in its bottom half and never changes, so its colours alone make blocks 8 pixels by 4 lines, just the grid that the border has. A whole screen of them is copied every two frames, to the screen that isn't showing. When? Beside the paper, on each line, between the left border and the right one:</p>
+<figure class="code"><figcaption><code>opening.asm</code> <span>behind the paper: two bytes of the next screen, and back for the right border</span> <small>12 lines</small></figcaption><pre tabindex="0"><code><span class="l">w0:</span>         exx
+            nop
+            nop
+            nop
+            nop
+            nop
+<span class="l">w0_in:</span>      ldi
+            ldi
+            ret c                   <span class="c">; never: 5 T</span>
+<span class="l">w0_pad:</span>     jr $+2                  <span class="c">; for the odd phase; two NOPs, 4 T less, for the others</span>
+            exx
+            ret</code></pre></figure>
+<p>Nothing calls this. The stack pointer walks along a list of addresses that was made in the blank before, and every <code>RET</code> goes on to the next thing to do: left border, behind the paper, right border, next line. A border line comes to 228 T exactly.</p>
+<p class="kit"><span>In the codekit</span> <a href="../../files/kit/letters.asm" download><code>letters.asm</code></a>: any text along the bottom border, with 43 characters to write it in.</p>
+      <h2 id="line">Something on every line</h2>
+      <figure class="film"><video src="../../videos/part-plasma.mp4" poster="../../shots/how/part-plasma.png" width="704" height="576" muted loop playsinline controls preload="none" aria-label="The everything line"></video><figcaption>The everything line.</figcaption></figure>
+<p class="step"><span>Wanted</span> The three classic tricks at the same time: more colours than there should be, bars in the border, and sampled sound.</p>
+<p class="step"><span>The obvious way</span> Take turns. But each of them needs the Z80 at a particular moment on every line, and sampled sound can't be late.</p>
+<p class="step"><span>What we did</span> One straight program, a frame long, with no loop and no decision in it. Every line plays a sample. Every line above and below the paper, and every second one beside it, sets the border. And on every second line of the paper 16 cells get new colours, just behind the beam.</p>
+<figure class="diagram"><svg viewBox="0 0 700 112" role="img" aria-label="The 456 T-states of two scan lines beside the plasma: 256 on colours, 100 on samples, 24 on the border, and 76 left over."><rect x="20.0" y="20" width="368.5" height="40" class="d-mc"/><text x="24.0" y="80" >colours, 256 T</text><rect x="390.5" y="20" width="142.7" height="40" class="d-sm"/><text x="394.5" y="80" >samples, 100 T</text><rect x="535.3" y="20" width="32.7" height="40" class="d-bd"/><text x="552.6" y="98" text-anchor="middle">border, 24 T</text><path d="M552.6 62v20" stroke="#9a9ab8"/><rect x="570.0" y="20" width="108.0" height="40" class="d-off"/><text x="574.0" y="80" >the rest, 76 T</text></svg><figcaption>Two scan lines, 456 T, beside the plasma. The 76 left over have to do for everything else, and the ULA takes some of those.</figcaption></figure>
+<p>Nobody could write that by hand. A program we call the loom (a different loom) is given blocks that must start on a certain T-state and work that can go anywhere, fits the one round the other, runs the result, and measures the gaps that are left.</p>
+<p class="step"><span>Finding the beam</span> It all rests on knowing where the beam is, to the T-state, and an interrupt only tells you to within four. But the ULA holds up anything that reads the screen while it's drawing it, until the same point of its 8 T cycle. So <b>read the screen, and you're let go in step with it</b>. Two reads find the cycle, a third finds the edge of the paper, and two more bring both ways through to one T-state:</p>
+<figure class="code"><figcaption><code>part2_sync.asm</code> <span>five reads, and the Z80 is in step with the beam</span> <small>9 lines</small></figcaption><pre tabindex="0"><code><span class="l">bs_r1:</span>      ld a,(hl)           <span class="c">; 1.</span>
+            DELAY 13,A
+            ld a,(hl)
+            DELAY SYNC_EDGE,A
+<span class="l">bs_r3:</span>      ld a,(hl)           <span class="c">; 2.</span>
+            DELAY 137,A
+<span class="l">bs_r4:</span>      ld a,(hl)           <span class="c">; 3.</span>
+            DELAY 13,A
+            ld a,(hl)</code></pre></figure>
+<p>It comes out right with the interrupt anywhere from 6 T early to 9 T late.</p>
+<p class="kit"><span>In the codekit</span> <a href="../../files/kit/lock.asm" download><code>lock.asm</code></a>, <a href="../../files/kit/beam.asm" download><code>beam.asm</code></a>: the same five reads, with PRISM's <code>beam_find</code> in front, for emulators whose beam is further out than that.</p>
+      <h2 id="hey">The shout</h2>
+      <p class="step"><span>Wanted</span> Somebody shouting &ldquo;hey&rdquo;.</p>
+<p class="step"><span>The obvious way</span> Record somebody. We'd sooner make everything ourselves, and the first go, a buzz with three pitches in it, couldn't be understood.</p>
+<p class="step"><span>What we did</span> Built a voice: a pulse like a throat's, and some breath, through five filters shaped like a mouth that's moving from <i>e</i> to <i>ee</i>. For those 0.4 seconds the music stops and all three of the chip's volumes work as one loudspeaker.</p>
+<p>Each line of the picture has time to change <b>one</b> of the three volumes. Which one, and to what? The best answer now can leave you badly placed for the next line. So a program looks ahead: for each of the 4,096 settings the three volumes can have, it keeps the cheapest way of having got there, line by line. The result is nine decibels closer to the voice than taking each line as it comes.</p>
+      <h2 id="tear">One picture torn open on another</h2>
+      <figure class="film"><video src="../../videos/part-tear.mp4" poster="../../shots/how/part-tear.png" width="704" height="576" muted loop playsinline controls preload="none" aria-label="The plasma opens, tears, and tears again"></video><figcaption>The plasma opens, tears, and tears again.</figcaption></figure>
+<p class="step"><span>Wanted</span> A rip in the picture with a whole other picture behind it, ragged, moving, 50 times a second.</p>
+<p class="step"><span>The obvious way</span> Copy the pieces. But a screen is 6,912 bytes, and there's time in a frame to copy about half of one.</p>
+<p class="step"><span>What we did</span> Copied nothing. A 128K has two screens, and one <code>OUT</code> chooses which is shown. It works at once, <b>even in the middle of a line</b>. Swap at the left edge of the rip, swap back at the right, on all 192 lines.</p>
+<figure class="diagram"><svg viewBox="0 0 700 136" role="img" aria-label="Three scan lines of the day with a piece of the night let into each, at a different place and width on every line. Yellow marks show where the screen is swapped."><text x="138" y="38" text-anchor="end">9 NOPs, then 8</text><rect x="150" y="20" width="448" height="24" class="d-day"/><rect x="276" y="20" width="112" height="24" class="d-night"/><line x1="276" y1="16" x2="276" y2="48" class="d-beam"/><line x1="388" y1="16" x2="388" y2="48" class="d-beam"/>
+<text x="138" y="72" text-anchor="end">11 NOPs, then 5</text><rect x="150" y="54" width="448" height="24" class="d-day"/><rect x="304" y="54" width="70" height="24" class="d-night"/><line x1="304" y1="50" x2="304" y2="82" class="d-beam"/><line x1="374" y1="50" x2="374" y2="82" class="d-beam"/>
+<text x="138" y="106" text-anchor="end">7 NOPs, then 12</text><rect x="150" y="88" width="448" height="24" class="d-day"/><rect x="248" y="88" width="168" height="24" class="d-night"/><line x1="248" y1="84" x2="248" y2="116" class="d-beam"/><line x1="416" y1="84" x2="416" y2="116" class="d-beam"/></svg><figcaption>Three lines of the tear. At each yellow mark the whole screen is swapped for the other one, in the middle of a line. (The widths are only an example.)</figcaption></figure>
+<p class="step"><span>The port</span> Everybody uses <code>$7FFD</code>. The ULA holds that one up while it draws, and the swap can then only land on every other column. But a 128K looks at just two bits of the address, so <b><code>$00FD</code> does the same</b>, and the ULA leaves it alone. Now a rip can start at any of the 31 places between columns. (A +2A or +3 looks at one more bit, so there it does nothing.)</p>
+<p class="step"><span>Any shape</span> A swap, some <code>NOP</code>s, a swap back and a <code>RET</code>: that's a gap of one width, and there are 38 of them, from 3 columns to 40. To choose where it starts there's a slide of <code>NOP</code>s, 4 T and one column each: jump in nearer the end and the gap comes sooner. Two addresses a line, slide and gap, and once more it's the stack pointer that walks through them. This is all there is to showing the picture:</p>
+<figure class="code"><figcaption><code>rift.asm</code> <span>the picture: put SP at the list and RET</span> <small>7 lines</small></figcaption><pre tabindex="0"><code><span class="l">flips:</span>      ld de,0
+            ld bc,$00FD
+            out (c),e           <span class="c">; (the shape's bank out, in the border)</span>
+            ld sp,LIST
+            DELAY_LOOP
+<span class="l">shown:</span>      ret                 <span class="c">; into the first slide; the last one RETs to `done`</span>
+<span class="l">done:</span>       jp loop</code></pre></figure>
+<p>The list for the next frame is worked out in the top and bottom borders, 94 T a line: the shape, two waves that make it writhe, and where the last line's gap ended.</p>
+<p class="kit"><span>In the codekit</span> <a href="../../files/kit/tear.asm" download><code>tear.asm</code></a>: give it two bytes a line, where the gap starts and how wide it is. The other 12,700 T of the frame are yours.</p>
+      <h2 id="pictures">Two paintings on one grid</h2>
+      <p class="step"><span>Wanted</span> The same place by day and in a storm, good enough to look at, and lined up exactly, or the rip would give itself away.</p>
+<p class="step"><span>What we did</span> We asked an AI painter, Google's Nano Banana, for flat colours with hard edges, and had it paint the storm <b>over</b> the day, so the land stays put.</p>
+<p>A Spectrum cell can have only two colours. Picking the nearest ones made mud: a sky between blue and cyan came out as dots of both. What worked was to name a Spectrum colour for each of the seven inks in the painting and dither nothing. Each pixel takes the ink that covers most of it, and each cell the two that lose least.</p>
+<p>Then try all 64 ways the 8 by 8 grid can lie over the painting, the same for both pictures, and keep the best. The worst loses about half as much again. That's what squared up the lighthouse.</p>
+      <h2 id="join">One load, no waiting</h2>
+      <p class="step"><span>Wanted</span> Five parts, one after another, on the beat, with nothing loaded once the music has started.</p>
+<p class="step"><span>The trouble</span> Two of them want nearly the whole machine each.</p>
+<p class="step"><span>What we did</span> The next part hides in what this one doesn't use. While the plasma plays, the whole of the tear waits, packed small, in the loose ends of six banks of memory. Then there are four bars in which the plasma seems only to be getting wider. That's an interrupt drawing it, 50 times a second, while the main program unpacks two paintings and all their shapes behind it.</p>
+<p>At first that took 245 frames, and there are 191. The interrupt was doing the plasma's sums and eating three quarters of the machine. But this plasma repeats after 48 frames. So the paintings are unpacked first, which leaves room to <b>keep</b> each piece of it as it's drawn, and from then on there are no sums to do:</p>
+<figure class="code"><figcaption><code>bridge.asm</code> <span>once round, and it's only a copy</span> <small>10 lines</small></figcaption><pre tabindex="0"><code>            <span class="c">; ---- all 48 thirds kept? then this one is only a copy ----</span>
+            ld a,(kept)
+            cp 48
+            jr c,.work
+            call place          <span class="c">; DE: where it is kept; HL: its third of the screen</span>
+            ex de,hl
+            ld bc,256
+            ldir
+            call back
+            jp isr_on</code></pre></figure>
+<p>It now finishes with 52 frames to spare.</p>
+<p class="kit"><span>In the codekit</span> <a href="../../files/kit/unpack.asm" download><code>unpack.asm</code></a>, <a href="../../files/kit/tools/pack.py" download><code>tools/pack.py</code></a>: what we packed it all with. It's short; for the tightest packing we'd point you at <a href="https://github.com/einar-saukas/ZX0">ZX0</a>.</p>
+      <h2 id="end">Over the edge</h2>
+      <figure class="film"><video src="../../videos/part-ending.mp4" poster="../../shots/how/part-ending.png" width="704" height="576" muted loop playsinline controls preload="none" aria-label="The second storm, the dark, and the credits"></video><figcaption>The second storm, the dark, and the credits.</figcaption></figure>
+<p class="step"><span>Wanted</span> The storm to be swallowed by nothing, then credits, then the end. In about a thousand bytes, because that's what was left.</p>
+<p class="step"><span>What we did</span> The dark is the day painted black. While the storm covers everything, the day's 768 colours are cleared behind it, so that when the hole opens, there's nothing there. The credits use the opening's runs of <code>OUT</code>s, made from the text by the program itself, and the tune is the tear's again, read from where it already was. The whole ending packs into 1,083 bytes.</p>
+<p>A real ending needs a real reset. Put the first ROM back and start where the machine starts:</p>
+<figure class="code"><figcaption><code>ending.asm</code> <span>the last thing it does</span> <small>5 lines</small></figcaption><pre tabindex="0"><code><span class="l">over:</span>       di
+            ld bc,$7FFD             <span class="c">; ROM 0, bank 0, and from the top</span>
+            xor a
+            out (c),a
+            jp 0</code></pre></figure>
+      <h2 id="traps">The traps</h2>
+      <p>Small things, easy to miss, that cost us time:</p>
+<ul class="traps">
+<li><b>The border's port can be slow too.</b> <code>$FE</code> is held up while the paper is being drawn, so an <code>OUT</code> that starts a shade early for the right border slips by 4 T. Send that colour well before, while it can't be seen.</li>
+<li><b>Get in step first, then measure.</b> A loop that touches the screen takes hundreds of T longer if it's out of step with the ULA, so its length means nothing until the beam has been found.</li>
+<li><b>Leave the right screen showing.</b> Each time one part handed over to another, something flashed up for a frame: the storm, once, in the middle of the dark. Say which screen is shown before you do anything else.</li>
+<li><b>A long run needs its <code>RET</code>.</b> The credits' first frame ran off the end of its colours and into whatever came next. Plant the stop before you jump in.</li>
+<li><b>Break it on purpose.</b> Every check we have is shown a demo with that one thing wrong. One of them passed it: the fault was in a byte that the program puts right by itself.</li>
+</ul>
+      <h2 id="kit">The codekit</h2>
+      <p>The routines, rewritten to stand alone. Each is one commented file to <code>INCLUDE</code>, and says at the top why it works the way it does, what it needs and what it leaves you. Take the zip for the tests and the README, or a file at a time:</p>
+<div class="table"><table><thead><tr><th>File</th><th>What it does</th><th>Size</th></tr></thead><tbody><tr><td><a href="../../files/kit/lock.asm" download><code>lock.asm</code></a></td><td>in step with the beam, to the exact T-state</td><td>74 bytes</td></tr><tr><td><a href="../../files/kit/tear.asm" download><code>tear.asm</code></a></td><td>one picture torn open on another, at any column, on 190 lines</td><td>2.6K and tables</td></tr><tr><td><a href="../../files/kit/letters.asm" download><code>letters.asm</code></a></td><td>giant letters scrolling through the bottom border, with a font</td><td>0.8K and the text</td></tr><tr><td><a href="../../files/kit/turbo.asm" download><code>turbo.asm</code></a></td><td>a tape loader, 2.67 times the ROM's speed, that runs your code between the bits</td><td>370 bytes</td></tr><tr><td><a href="../../files/kit/unpack.asm" download><code>unpack.asm</code></a></td><td>a small unpacker</td><td>50 bytes</td></tr><tr><td><a href="../../files/kit/beam.asm" download><code>beam.asm</code></a></td><td>finds where this machine's beam is (PRISM's)</td><td>321 bytes</td></tr><tr><td><a href="../../files/kit/im2.asm" download><code>im2.asm</code></a></td><td>interrupts in mode 2, so the ROM keeps out of it (PRISM's)</td><td>39 bytes</td></tr><tr><td><a href="../../files/kit/delay.asm" download><code>delay.asm</code></a></td><td>code that takes exactly so many T-states (PRISM's)</td><td>macros</td></tr><tr><td><a href="../../files/kit/tools/mktape.py" download><code>tools/mktape.py</code></a></td><td>your loader and your blocks to a <code>.tzx</code></td><td>Python 3</td></tr><tr><td><a href="../../files/kit/tools/pack.py" download><code>tools/pack.py</code></a></td><td>packs a file for <code>unpack.asm</code></td><td>Python 3</td></tr></tbody></table></div>
+<p>They're for the 128K and grey +2. They work beside <a href="https://mikeynma.github.io/prism/demos/how/#kit">PRISM's</a> and <a href="https://mikeynma.github.io/mirage/demos/how/#kit">MIRAGE's</a>. A whole program, a message through the border:</p>
+<figure class="code"><figcaption><code>letters_test.asm</code> <span>giant letters, from nothing</span> <small>35 lines</small></figcaption><pre tabindex="0"><code>    DEVICE ZXSPECTRUM128
+    ORG $8000
+<span class="l">start:</span>
+    jp main
+    INCLUDE "common.asm"
+    INCLUDE "../beam.asm"
+    DEFINE LOCK_LINE 188
+    DEFINE LOCK_USED 10 + 11 + 7 + 4 + 7 + BT_SCROLL_T
+    INCLUDE "../lock.asm"
+    INCLUDE "../letters.asm"
+
+<span class="l">main:</span>
+    TEST_START
+    call beam_find
+    ld a, $46
+    call cls
+    ld hl, message
+    ld de, 11 * 256 + 4
+    call print_tall
+    ld hl, scroller
+    call bt_init
+<span class="l">frame:</span>
+    halt
+    di
+    call beam_sync
+    ld hl, time                     <span class="c">; 8 pixels every second frame. All of this is in LOCK_USED</span>
+    inc (hl)
+    ld a, (hl)
+    nop
+    and 1
+    call bt_scroll
+    call lock
+    call bt_show
+    ei
+    jr frame</code></pre></figure>
+      <h2>How it was checked</h2>
+      <p>The codekit's tests are built with sjasmplus and run in our emulator, and every frame is compared, as the beam draws it, with a model worked out separately; then again on twelve machines whose beams are up to 40 T early or late, and once without the correction, which has to fail. The zip is unpacked somewhere else and built again with <code>make</code>. The kit's tests haven't been tried in another emulator, or on a real 128K.</p><p>As for the demo, the builds print every number here. The loader is timed bit by bit: 469,576 bits, none misread, from the tape file, from a sound file, and with the tape running 6% fast and 6% slow. The cloth is compared with a model all over the screen, 966 times in a load, and again with keys being pressed.</p>
+    </div>
+    <aside class="card numbers">
+      <h3>The numbers</h3>
+      <dl><dt>The kit is for</dt><dd>the 128K and grey +2</dd><dt>Written in</dt><dd>Z80, for sjasmplus</dd><dt>Licence</dt><dd>MIT: free to use, even in things you sell</dd><dt>A line</dt><dd>228 T</dd><dt>The loader</dt><dd>2.67 times the ROM's speed</dd><dt>A slice of loom</dt><dd>252 T at most</dd><dt>The letters</dt><dd>24 pixels an OUT</dd><dt>The plasma</dt><dd>16 cells, new colours every 2 lines</dd><dt>The tear</dt><dd>2 swaps a line, 192 lines</dd><dt>The ending</dt><dd>1,083 bytes packed</dd></dl>
+    </aside>
+  </div>
+</section>
+
+<section id="screens" class="wrap">
+  <p class="eyebrow">Screens</p>
+  <h2>The codekit's tests, and some of the demo</h2>
+  <p class="sub">Full frames, border and all. Click a picture to see it bigger.</p>
+  <div class="gallery">
+    <a class="shot" href="../../shots/how/kit-tear.png" data-caption="tear_test: a rip in a cloth. It writhes, opens and closes."><img src="../../shots/how/kit-tear.png" width="704" height="576" loading="lazy" alt="SELV over EDGE woven on blue cloth, with a wide ragged rip down the middle and bright diagonal stripes behind it"></a>
+    <a class="shot" href="../../shots/how/kit-letters.png" data-caption="letters_test: a message along the bottom border."><img src="../../shots/how/kit-letters.png" width="704" height="576" loading="lazy" alt="A black screen that says THERE ARE NO PIXELS HERE, in a blue border with huge striped letters along the bottom of it"></a>
+    <a class="shot" href="../../shots/how/kit-turbo.png" data-caption="turbo_test: the slice paints a cell at a time while a picture loads."><img src="../../shots/how/kit-turbo.png" width="704" height="576" loading="lazy" alt="A yellow screen, turning white a cell at a time from the top, in a border of thin blue and black stripes"></a>
+    <a class="shot" href="../../shots/how/loom-middle.png" data-caption="The loom, a few rows in. The row being woven is white until its last thread."><img src="../../shots/how/loom-middle.png" width="640" height="512" loading="lazy" alt="The tops of the letters SELV woven in red and yellow, a white row below them, and a shuttle on bare white threads, in a border of green and black stripes"></a>
+    <a class="shot" href="../../shots/how/cut.png" data-caption="The opening's second bar: an ordinary screen, for now."><img src="../../shots/how/cut.png" width="704" height="576" loading="lazy" alt="Huge striped letters inside the Spectrum's screen, cut off at its edges by a blue border"></a>
+    <a class="shot" href="../../shots/how/day.png" data-caption="The last of the plasma, either side of the day."><img src="../../shots/how/day.png" width="704" height="576" loading="lazy" alt="A sunny headland with a lighthouse filling most of the screen, with plasma left at its far left and right edges"></a>
+    <a class="shot" href="../../shots/how/hole.png" data-caption="The second way across: a hole that wanders and grows."><img src="../../shots/how/hole.png" width="704" height="576" loading="lazy" alt="The storm scene through a ragged round hole in the middle of the sunny one"></a>
+    <a class="shot" href="../../shots/how/low.png" data-caption="The credits again, along the bottom."><img src="../../shots/how/low.png" width="704" height="576" loading="lazy" alt="A blue television picture with a black rectangle in it and striped letters passing along the bottom border"></a>
+  </div>
+</section>
+
+<section id="download" class="wrap">
+  <div class="card download">
+    <div>
+      <p class="eyebrow">Download</p>
+      <h2>Take the codekit</h2>
+      <p>For the 128K. Five routines in commented <code>.asm</code> files for <a href="https://github.com/z00m128/sjasmplus">sjasmplus</a>, and three of PRISM's that they need; four small programs that show them working; two tools in Python; and a README with every routine's registers, memory and timing. MIT licence: use them in anything, free or sold, and keep the notice.</p>
+      <p class="meta"><code>selvedge-codekit.zip</code>, 27 KB, built 22 December 2026</p>
+      <div class="actions"><a class="btn" href="../../files/selvedge-codekit.zip" download>Download the codekit .zip <small>27 KB</small></a></div>
+    </div>
+    <ol class="steps">
+      <li><b>Put the files with your source</b> and <code>INCLUDE</code> the ones you want, <code>delay.asm</code> and <code>im2.asm</code> first.</li>
+      <li><b>To build the tests</b> you need <a href="https://github.com/z00m128/sjasmplus">sjasmplus</a>, Python 3 and <code>make</code>: type <code>make</code> in the kit's folder.</li>
+      <li><b>Open a <code>.sna</code> from <code>build</code></b> in an emulator set to a 128K or +2. For <code>turbo.tzx</code>, turn off instant loading.</li>
+      <li><b>Read the README</b> for each routine's registers, memory and T-states.</li>
+    </ol>
+  </div>
+</section>
+
+<nav class="wrap pager" aria-label="Other demos">
+  <span></span>
+  <a href="../demo/">SELVEDGE, the demo &rarr;</a>
+</nav>
+</main>
+
+<footer class="wrap foot">
+  <img src="../../icon.png" width="24" height="24" alt="">
+  <div>
+    <p>SELVEDGE is a demo by Lawsyal for the 128K ZX Spectrum, written in Z80 assembly with our own assembler and emulator. From the maker of <a href="https://mikeynma.github.io/prism/">PRISM</a>, <a href="https://mikeynma.github.io/mirage/">MIRAGE</a>, <a href="https://mikeynma.github.io/next/">games for the ZX Spectrum Next</a> and <a href="https://mikeynma.github.io/borders-and-loaders/">Borders &amp; Loaders</a>.</p>
+    <p class="small">The demo and its music are original. Its two pictures were painted by an AI, Google's Nano Banana, to our brief, and fitted to the Spectrum by our own program. The codekit's routines are under the MIT licence. Text in Geist, under the SIL Open Font License.</p>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Screenshot">
+  <figure><div class="lb-view"><img alt=""></div><figcaption></figcaption></figure>
+  <div class="lb-zoom" role="group" aria-label="Zoom">
+    <button type="button" class="lb-out" aria-label="Zoom out">&minus;</button>
+    <button type="button" class="lb-fit" aria-label="Fit it to the screen">Fit</button>
+    <button type="button" class="lb-in" aria-label="Zoom in">+</button>
+  </div>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous picture">&lsaquo;</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next picture">&rsaquo;</button>
+  <button class="lb-btn lb-close" type="button" autofocus aria-label="Close">&times;</button>
+</dialog>
+<script src="../../site.js"></script>
+</body>
+</html>
