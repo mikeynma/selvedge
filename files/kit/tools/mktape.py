@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """mktape.py: a .tzx that loads your loader with BASIC, and the rest with turbo.asm.
 SELVEDGE codekit, https://mikeynma.github.io/selvedge/
-Copyright (c) 2026 Lawsyal. MIT licence (see LICENSE).
+Copyright (c) 2026 mikeynma. MIT licence (see LICENSE).
 
     python3 mktape.py game.tzx NAME loader.bin 32768 screen.bin code.bin ...
 

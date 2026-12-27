@@ -1,6 +1,6 @@
 ; letters.asm: a line of giant letters scrolling through the bottom border.
 ; SELVEDGE codekit, https://mikeynma.github.io/selvedge/
-; Copyright (c) 2026 Lawsyal. MIT licence (see LICENSE): use it, change it, share it, keep
+; Copyright (c) 2026 mikeynma. MIT licence (see LICENSE): use it, change it, share it, keep
 ; this notice.
 ;
 ; From: games/demo128/opening/opening.asm, ending/ending.asm

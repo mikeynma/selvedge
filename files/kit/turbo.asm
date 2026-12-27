@@ -1,6 +1,6 @@
 ; turbo.asm: a tape loader, 2.67 times the ROM's speed, that runs your code as it loads.
 ; SELVEDGE codekit, https://mikeynma.github.io/selvedge/
-; Copyright (c) 2026 Lawsyal. MIT licence (see LICENSE): use it, change it, share it, keep
+; Copyright (c) 2026 mikeynma. MIT licence (see LICENSE): use it, change it, share it, keep
 ; this notice.
 ;
 ; From: games/demo128/load/loader.asm, games/loader-lab/src/turbo.asm

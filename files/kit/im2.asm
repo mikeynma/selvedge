@@ -1,6 +1,6 @@
 ; im2.asm: interrupts in mode 2, so the ROM's routine never runs.
 ; PRISM codekit, https://mikeynma.github.io/prism/
-; Copyright (c) 2026 Lawsyal. MIT licence (see LICENSE): use it, change it, share it, keep
+; Copyright (c) 2026 mikeynma. MIT licence (see LICENSE): use it, change it, share it, keep
 ; this notice.
 ;
 ; HALT then waits for the next frame and nothing else happens. The interrupt comes 50 times a

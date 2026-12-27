@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """pack.py: pack a file for unpack.asm.
 SELVEDGE codekit, https://mikeynma.github.io/selvedge/
-Copyright (c) 2026 Lawsyal. MIT licence (see LICENSE).
+Copyright (c) 2026 mikeynma. MIT licence (see LICENSE).
 
     python3 pack.py picture.scr picture.lz
 

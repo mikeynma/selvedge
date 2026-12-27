@@ -1,6 +1,6 @@
 ; unpack.asm: a small unpacker, for what tools/pack.py packs.
 ; SELVEDGE codekit, https://mikeynma.github.io/selvedge/
-; Copyright (c) 2026 Lawsyal. MIT licence (see LICENSE): use it, change it, share it, keep
+; Copyright (c) 2026 mikeynma. MIT licence (see LICENSE): use it, change it, share it, keep
 ; this notice.
 ;
 ; From: games/demo128/src/unpack.asm
